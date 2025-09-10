@@ -1,0 +1,95 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MilanoREG'>
+  <gruppo id='TCP_MMI'>
+    <gruppo id='TASK_MMI' pre='checkSocket "VQOL_1 VQOL_2" MMI'>
+      <processo id='EVENTSERV20001' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20001'/>
+        <killable name='eventserv -OAport 20001'/>
+      </processo>
+      <processo id='EVENTSERV20002' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20002'/>
+        <killable name='eventserv -OAport 20002'/>
+      </processo>
+      <processo id='CLIVIS_TMS1' path='Clivis4' preDelay='2'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/dbb' />
+        <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <ambiente var='VITA_CANALE' value='no'/>
+        <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_1'/>
+        <parametro value='0'/>
+        <parametro value='TMS1'/>
+        <archivio filename='$LOG/Clivis_TMS1.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4_TMS1 Clivis4 0 TMS1'/>
+      </processo>
+      <processo id='CLIVIS_TMS2' path='Clivis4' preDelay='2'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/dbb' />
+        <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <ambiente var='VITA_CANALE' value='no'/>
+        <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_2'/>
+        <parametro value='0'/>
+        <parametro value='TMS2'/>
+        <archivio filename='$LOG/Clivis_TMS2.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4_TMS2 Clivis4 0 TMS2'/>
+      </processo>
+      <gruppo id='TD'>
+        <processo id='TD' path='funzionetd' preDelay='2'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+          <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+          <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+          <archivio filename='$LOG/funzionetd.out'/>
+          <killable name='funzionetd'/>
+          <vita name='funzionetd'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='GESTPRO_REG'>
+    <processo id='GESTPRO_REG' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_REG.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-qs-REG.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_REG.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_TMS1'>
+    <processo id='GESTPRO_TMS1' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-qs-TMS1.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_TMS1.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_TMS2'>
+    <processo id='GESTPRO_TMS2' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-qs-TMS2.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_TMS2.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

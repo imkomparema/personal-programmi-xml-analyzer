@@ -1,0 +1,94 @@
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='GenovaCentro'>
+  <gruppo id='TOMCAT' pre='deployTDP'>
+    <processo id='TOMCAT' path='runTomcat'>
+      <parametro value='WEB'/>
+      <killable name='java'/>
+    </processo>
+  </gruppo>
+  <gruppo id='QUADRI_WEB' pre='killaProcesso eventserv -OAport 20000;checkSocket "VQOL" WEB'>
+    <processo id='EVENTSERV20000' path='eventserv' postDelay='3'>
+      <parametro value='-OAport'/>
+      <parametro value='20000'/>
+      <killable name='eventserv -OAport 20000'/>
+    </processo>
+    <gruppo id='QUADRI' pre='checkSocket "srvQuadriWeb" WEB '>
+      <processo id='CLIVIS4' path='Clivis4' preDelay='2'>
+        <ambiente var='GEST_INV_MULTIPLI' value='si'/>
+        <ambiente var='NO_DIREZIONE' value='si'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <ambiente var='VITA_CANALE' value='no'/>
+        <parametro value='1'/>
+        <archivio filename='$LOG/Clivis.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4'/>
+      </processo>
+      <processo id='QUADRIWEB' path='srvQuadriWeb'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <archivio filename='$LOG/srvQuadriWeb.out'/>
+        <killable name='srvQuadriWeb'/>
+        <vita name='srvQuadriWeb'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GESTIONE_TRENO' pre='checkSocket "srvGestioneTreno" WEB '>
+      <processo id='GESTIONE_TRENO' path='srvGestioneTreno'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Texc Tsoap Tall'/>
+        <archivio filename='$LOG/srvGestioneTreno.out'/>
+        <killable name='srvGestioneTreno'/>
+        <vita name='srvGestioneTreno'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='SERVIZI'>
+    <gruppo id='TDP' pre='checkSocket "srvTdp" WEB '>
+      <processo id='TDP' path='srvTdp'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <archivio filename='$LOG/srvTdp.out'/>
+        <killable name='srvTdp'/>
+        <vita name='srvTdp'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CNFALLARMI' pre='checkSocket "cnfAllarmi" WEB'>
+      <processo id='CNFALLARMI' path='cnfAllarmi'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tsoap Tall Tmet Tvita Tini Texc'/>
+        <archivio filename='$LOG/cnfAllarmi.out'/>
+        <killable name='cnfAllarmi'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SRVM53' pre='checkSocket "srvM53Online" WEB '>
+      <processo id='SRVM53' path='srvM53Online'>
+        <ambiente var='SRVM53_ONLINE' value='$TASK_CONF_DIR/ConfiguraServerM53Online.dat' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <archivio filename='$LOG/srvM53Online.out'/>
+        <killable name='srvM53Online'/>
+        <vita name='srvM53Online'/>
+      </processo>
+    </gruppo>
+	<gruppo id='SUCCESSIONI_TDP'>
+      <processo id='SUCCESSIONI_TDP' path='successioniTDP'>
+        <parametro value='-do'/>
+        <parametro value='$HOME/REG/project/html'/>
+        <archivio filename='$LOG/successioniTDP.out'/>
+        <killable name='successioniTDP'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro'>
+        <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProWEB.dat' />
+        <parametro value='-super'/>
+        <parametro value='$SUPERVISORE_WEB_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestProWeb.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>

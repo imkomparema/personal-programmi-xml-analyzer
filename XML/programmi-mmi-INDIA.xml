@@ -1,0 +1,122 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='INDIA'>
+  <gruppo id='MMI' pre='killall firefox-bin java'>
+    <processo id='LOGIN' path='fnzlogin' preDelay='3'>
+      <ambiente var='EXITCOMMAND' value='STOPMMI'/>
+      <ambiente var='POSTAZIONE_DCO' value='1'/>
+      <ambiente var='LOGO_CONFORA' value='CTC_KFW'/>
+      <parametro value=':0.0'/>
+      <archivio filename='$LOG/fnzlogin.out'/>
+      <killable name='fnzlogin'/>
+      <vita name='fnzlogin'/>
+    </processo>
+    <gruppo id='COMANDI'>
+      <processo id='COMANDI' path='window_comandi'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/window_comandi.out'/>
+        <killable name='window_comandi'/>
+        <vita name='window_comandi'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANEL' preDelay='3'>
+      <processo id='PANEL' path='panel.pl'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <parametro value='-n'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <parametro value='-l'/>
+        <parametro value='2'/>
+        <parametro value='-i'/>
+        <parametro value='$TASK_CONF_DIR/translations/confMsgPanel.dat'/>
+        <parametro value='-c'/>
+        <parametro value='$LANG'/>
+        <archivio filename='$LOG/panelpl.out'/>
+        <killable name='panel.pl'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANNELLO'>
+      <processo id='PANNELLO' path='Pannello'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <ambiente var='PANNELLO_CONFIG_FILE' value='$TASK_CONF_DIR/Pannello.dat'/>
+        <ambiente var='PANNELLO_IMAGE_BASEDIR' value='$HOME/.fvwm/images/'/>
+        <ambiente var='PANNELLO_SHOW_DATA' value='YES'/>
+        <archivio filename='$LOG/Pannello.out'/>
+        <killable name='Pannello'/>
+        <vita name='Pannello'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GRAPHCNFPOS'>
+      <processo id='GRAPHCNFPOS' path='graphcnfpos'>
+        <archivio filename='$LOG/graphcnfpos.out'/>
+        <killable name='graphcnfpos'/>
+        <vita name='graphcnfpos'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CONSEGNE'>
+      <processo id='CONSEGNE' path='consegne'>
+        <archivio filename='$LOG/consegne.out'/>
+        <killable name='consegne'/>
+        <vita name='consegne'/>
+      </processo>
+    </gruppo>
+    <gruppo id='QUADRI'>
+      <processo id='EVENTSERV20000' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20000'/>
+        <killable name='eventserv -OAport 20000'/>
+      </processo>
+      <processo id='CLIVIS' path='Clivis4' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <archivio filename='$LOG/Clivis.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4'/>
+      </processo>
+      <processo id='QL' path='funzioneql' preDelay='5'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <archivio filename='$LOG/funzioneql.out'/>
+        <killable name='funzioneql'/>
+        <vita name='funzioneql'/>
+      </processo>
+      <processo id='TD' path='funzionetd' preDelay='5'>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA'/>
+        <ambiente var='BANCO_MONITOR_WIDTH' value='$BANCO_MONITOR_WIDTH_3'/>
+        <ambiente var='BANCO_APPL_WIDTH' value='$BANCO_APPL_WIDTH_3'/>
+        <ambiente var='BANCO_MONITOR_NUM' value='1'/>
+        <archivio filename='$LOG/funzionetd.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd'/>
+      </processo>
+      <gruppo id='GTRAIN'>
+        <processo id='GTRAIN' path='wingtrain'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ALL MET EXC'/>
+          <archivio filename='$LOG/wingtrain.out'/>
+          <killable name='wingtrain'/>
+          <vita name='wingtrain'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='CLIENT_SOUNDS'>
+      <processo id='CLIENT_SOUNDS' path='ClientSounds'>
+        <archivio filename='$LOG/ClientSounds.out'/>
+        <killable name='ClientSounds'/>
+        <vita name='ClientSounds'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro' preDelay='5'>
+      <parametro value='-superClient'/>
+      <parametro value='$SUPERVISORE_MMI_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestPro.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

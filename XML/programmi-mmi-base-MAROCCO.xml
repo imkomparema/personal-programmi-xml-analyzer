@@ -1,0 +1,109 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MAROCCO-LGV'>
+  <gruppo id='MMI' pre='killall firefox-bin java'>
+    <processo id='LOGIN' path='fnzlogin' preDelay='3'>
+      <ambiente var='EXITCOMMAND' value='STOPMMI'/>
+      <ambiente var='POSTAZIONE_DCO' value='1'/>
+      <parametro value=':0.0'/>
+      <archivio filename='$LOG/fnzlogin.out'/>
+      <killable name='fnzlogin'/>
+      <vita name='fnzlogin'/>
+    </processo>
+    <gruppo id='CLIENT_RBC'>
+      <processo id='CLIENT_RBC' path='ClientRBC'>
+        <archivio filename='$LOG/ClientRBC.out'/>
+        <killable name='ClientRBC'/>
+        <vita name='ClientRBC'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANEL' preDelay='3'>
+      <processo id='PANEL' path='panel.pl'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <parametro value='-n'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <parametro value='-l'/>
+        <parametro value='2'/>
+        <parametro value='-i'/>
+        <parametro value='$TASK_CONF_DIR/translations/confMsgPanel.dat'/>
+        <parametro value='-c'/>
+        <parametro value='$LANG'/>
+        <parametro value='-f'/>
+        <parametro value='$PANEL_CONFIG_FILE'/>
+        <archivio filename='$LOG/panelpl.out'/>
+        <killable name='panel.pl'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANNELLO'>
+      <processo id='PANNELLO' path='Pannello'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <ambiente var='PANNELLO_CONFIG_FILE' value='$HOME/PACKAGE/project/etc/Pannello.dat'/>
+        <ambiente var='PANNELLO_IMAGE_BASEDIR' value='$HOME/.fvwm/images/'/>
+        <ambiente var='PANNELLO_MONITORS' value='$BANCO_MONITOR_NUM'/>
+        <ambiente var='PANNELLO_SHOW_DATA' value='YES'/>
+        <ambiente var='PANNELLO_SHOW_MIXER' value='YES'/>
+        <archivio filename='$LOG/Pannello.out'/>
+        <killable name='Pannello'/>
+        <vita name='Pannello'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GRAPHCNFPOS'>
+      <processo id='GRAPHCNFPOS' path='graphcnfpos'>
+        <archivio filename='$LOG/graphcnfpos.out'/>
+        <killable name='graphcnfpos'/>
+        <vita name='graphcnfpos'/>
+      </processo>
+    </gruppo>
+    <gruppo id='QUADRI'>
+      <processo id='EVENTSERV20000' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20000'/>
+        <killable name='eventserv -OAport 20000'/>
+      </processo>
+      <processo id='CLIVIS' path='Clivis4' preDelay='2'>
+        <ambiente var='CLI_CONF_FILE' value='$DIR_DATI_IMP/outgen/entiCLI.conf'/>
+        <ambiente var='DEVICES_CONF_FILE' value='$DIR_DATI_IMP/outgen/entiVisualMT.dat'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <archivio filename='$LOG/Clivis.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4'/>
+      </processo>
+      <processo id='TD' path='funzionetd' preDelay='5'>
+        <ambiente var='BANCO_APPL_HEIGHT' value='$BANCO_APPL_CON_CLI_HEIGHT'/>
+        <ambiente var='BANCO_APPL_WIDTH' value='$BANCO_MONITOR_WIDTH'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <archivio filename='$LOG/funzionetd.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd'/>
+      </processo>
+      <gruppo id='CLI_PANNELLO'>
+        <processo id='CLI_PANNELLO' path='CLI' preDelay='5'>
+          <archivio filename='$LOG/CLI.out'/>
+          <killable name='CLI'/>
+          <vita name='CLI'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='CLIENT_SOUNDS'>
+      <processo id='CLIENT_SOUNDS' path='ClientSounds'>
+        <archivio filename='$LOG/ClientSounds.out'/>
+        <killable name='ClientSounds'/>
+        <vita name='ClientSounds'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro' preDelay='5'>
+      <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProMMI.dat'/>
+      <parametro value='-superClient'/>
+      <parametro value='$SUPERVISORE_MMI_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestPro-mmi.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

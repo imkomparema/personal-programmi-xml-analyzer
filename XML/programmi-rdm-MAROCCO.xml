@@ -1,0 +1,58 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MAROCCO-LGV'>
+  <gruppo id='TASK_ORARIO'>
+    <gruppo id='TTMAN' >
+      <processo id='TTMAN_ACTIVEMQ' path='activemqTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartActivemqTTMAN.out'/>
+        <killable name='ttman_bus'/>
+      </processo>
+      <processo id='TTMAN_TOMCAT' path='tomcatTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartTomcatTTMAN.out'/>
+        <killable name='ttman_as'/>
+      </processo>
+      <gruppo id='TTMAN_CHECKGROUP' >
+        <processo id='TTMAN_CHECK' path='ttman_check'>
+          <ambiente var='TTMAN_REG_FILE_CNF' value='$TASK_CONF_DIR/ttman-reg.dat'/>
+          <archivio filename='$LOG/ttman_check.out'/>
+          <killable name='ttman_check'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='IWEB_TTM'>
+      <processo id='IWEB_TTM' path='iWebTTM'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <archivio filename='$LOG/iWebTTM.out'/>
+        <killable name='iWebTTM'/>
+        <vita name='iweb iWeb2'/>
+      </processo>
+    </gruppo>
+    <gruppo id='INFOTG' pre='checkSocket "infoTG" RDM'>
+      <processo id='INFOTG' path='infoTG_TTM'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <archivio filename='$LOG/infoTG_TTM.out'/>
+        <killable name='infoTG_TTM'/>
+        <vita name='infoTG infoTG2'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='TOMCAT' pre='profilingOraWebTtman'>
+    <processo id='TOMCAT' path='runTomcat'>
+      <ambiente var='LANG' value='en_US.UTF-8'/>
+      <killable name='java'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro'>
+      <parametro value='-super'/>
+      <parametro value='$SUPERVISORE_RDM_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestProRDM.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

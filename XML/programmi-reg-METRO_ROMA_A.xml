@@ -1,0 +1,168 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MetroRomaA_REG'>
+  <gruppo id='CORBASERV' pre='checkSocket "nameserv CanaleOrologio messaggioSSDC registraGT Approcci eventiSuonerie Dispatcher EventBlink" REG' mid='startRegEvent'>
+    <processo id='EVENTSERV16000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='16000'/>
+      <killable name='eventserv -OAport 16000'/>
+    </processo>
+    <processo id='EVENTSERV17000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='17000'/>
+      <killable name='eventserv -OAport 17000'/>
+    </processo>
+    <processo id='EVENTSERV18000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='18000'/>
+      <killable name='eventserv -OAport 18000'/>
+    </processo>
+    <processo id='EVENTSERV19000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='19000'/>
+      <killable name='eventserv -OAport 19000'/>
+    </processo>
+    <processo id='EVENTSERV23000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='23000'/>
+      <killable name='eventserv -OAport 23000'/>
+    </processo>
+    <processo id='EVENTSERV24000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='24000'/>
+      <killable name='eventserv -OAport 24000'/>
+    </processo>
+    <processo id='EVENTSERV25000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='25000'/>
+      <killable name='eventserv -OAport 25000'/>
+    </processo>
+    <processo id='NAMESERV' path='nameserv'>
+      <killable name='nameserv'/>
+    </processo>
+    <gruppo id='CLOCK'>
+      <processo id='OROLOGIO' path='Orologio'>
+        <killable name='Orologio'/>
+        <vita name='Orologio'/>
+      </processo>
+    </gruppo>
+    <gruppo id='BUSSW' pre='checkSocket "busswCTCLocal busswCTCNetwork" REG' mid='killall PrTratta'>
+      <processo id='BUSSW_REG' path='busswCTC'>
+        <ambiente var='BUSSW_NODE_NAME' value='ServerREG'/>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswREG.ini'/>
+        <parametro value='-dr'/>
+        <archivio filename='$LOG/busswREG.out'/>
+        <killable name='busswCTC'/>
+      </processo>
+      <processo id='TCPMAN_REG' path='tcpmanCTC' preDelay='3'>
+        <ambiente var='BUSSW_NODE_NAME' value='ServerREG'/>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswREG.ini'/>
+        <parametro value='-dr'/>
+        <archivio filename='$LOG/tcpmanREG.out'/>
+        <killable name='tcpmanCTC'/>
+      </processo>
+    </gruppo>
+    <gruppo id='REGEVE'>
+      <processo id='REGEVE' path='regeve'>
+        <parametro value='-t'/>
+        <parametro value='ctc'/>
+        <archivio filename='exec:ServerConn'/>
+        <killable name='regeve'/>
+        <killable name='ServerConn'/>
+        <vita name='RegistratoreEventi regeve'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CTC_IMT_GT'>
+      <processo id='WRAPPER_CANALE_SSDC' path='CanaleSSDCWrapper'>
+        <archivio filename='$LOG/CanaleSSDCWrapper.out'/>
+        <killable name='CanaleSSDCWrapper'/>
+        <vita name='CanaleSSDCWrapper'/>
+      </processo>
+      <processo id='WRAPPER_CTC' path='CtcCorbaWrapper'>
+        <archivio filename='$LOG/CtcCorbaWrapper.out'/>
+        <killable name='CtcCorbaWrapper'/>
+        <vita name='CtcCorbaWrapper'/>
+      </processo>
+      <processo id='WRAPPER_IMT' path='ImtCorbaWrapper'>
+        <archivio filename='$LOG/ImtCorbaWrapper.out'/>
+        <killable name='ImtCorbaWrapper'/>
+        <vita name='ImtCorbaWrapper'/>
+      </processo>
+      <processo id='WRAPPER_GT' path='GtWrapper'>
+        <archivio filename='$LOG/GtWrapper.out'/>
+        <killable name='GtWrapper'/>
+        <vita name='GtWrapper'/>
+      </processo>
+      <gruppo id='GTT'>
+        <processo id='GTT' path='Gtt' preDelay='5'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tini Texc Tvita'/>
+          <parametro value='-prev'/>
+          <archivio filename='$LOG/Gtt.out'/>
+          <killable name='Gtt'/>
+          <vita name='Gtt'/>
+        </processo>
+      </gruppo>
+      <gruppo id='PRTRATTA'>
+        <processo id='PRTRATTA' path='PrTratta'>
+          <ambiente var='BUSSW_NODE_NAME' value='ServerREG'/>
+          <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswREG.ini'/>
+          <archivio filename='$LOG/PrTratta.out'/>
+          <killable name='PrTratta'/>
+          <vita name='PrTratta'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TR_CONTROLLER'>
+        <processo id='TR_CONTROLLER' path='TrafficController'>
+          <ambiente var='PLAYBACK' value='SI'/>
+          <archivio filename='$LOG/TrafficController.out'/>
+          <killable name='TrafficController'/>
+          <vita name='TrafficController'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TRAIN_POSITION_WRAPPER'>
+        <processo id='AIN_POSITION_WRAPPER' path='TrainPositionWrapper'>
+          <ambiente var='PLAYBACK' value='SI'/>
+          <archivio filename='$LOG/TrainPositionWrapper.out'/>
+          <killable name='TrainPositionWrapper'/>
+          <vita name='TrainPositionWrapper'/>
+        </processo>
+      </gruppo>
+      <gruppo id='METROCOMANDI'>
+        <processo id='METROCOMANDI' path='MetroComandi'>
+          <archivio filename='$LOG/MetroComandi.out'/>
+          <killable name='MetroComandi'/>
+          <vita name='MetroComandi'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SERVERCOMANDIREST'>
+	    <processo id='SERVERCOMANDIREST' path='serverComandiREST'>
+	      <archivio filename='$LOG/serverComandiREST.out'/>
+	      <killable name='serverComandiREST'/>
+	    </processo>
+	  </gruppo>
+    </gruppo>
+    <gruppo id='ALLARMI' pre='checkSocket "srvAllarmiWeb" REG'>
+      <processo id='ALLARMI' path='srvAlarmBigData'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc Tmultimedia'/>
+        <ambiente var='REDISAPI_CONFIG' value='$TASK_CONF_DIR/ConfiguraRedisAllarmi.dat'/>
+        <ambiente var='TMS_NAME' value='REG'/>
+        <archivio filename='$LOG/srvAlarmBigData.out'/>
+        <killable name='srvAlarmBigData'/>
+        <vita name='srvAllarmi'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro'>
+        <parametro value='-super'/>
+        <parametro value='$SUPERVISORE_REG_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestPro.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>

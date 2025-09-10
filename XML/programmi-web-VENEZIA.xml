@@ -1,0 +1,139 @@
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='Venezia_Nodo'>
+  <gruppo id='AGGDATIPERIFERIA' pre='checkSocketDrop "aggPP" WEB'>
+    <processo id='AGGDATIPERIFERIA' path='AggDati.py'>
+      <ambiente var='USA_PORTA_BASSA' value='YES'/>
+      <killable name='AggDati.py'/>
+    </processo>
+  </gruppo>
+  <gruppo id='BUSSW_PERIFERIA' pre='checkSocketDrop "busswPPLocal busswPPNetwork" WEB'>
+    <processo id='BUSSW_PP' path='busswPP'>
+      <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+      <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/busswPP.out'/>
+      <killable name='busswPP'/>
+    </processo>
+    <processo id='TCPMAN_PP' path='tcpmanPP' preDelay='3' postDelay='5'>
+      <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+      <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/tcpmanPP.out'/>
+      <killable name='tcpmanPP'/>
+    </processo>
+    <gruppo id='GESTINTERFPP'>
+      <processo id='GESTINTERFPP' path='gestInterfPP'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+        <ambiente var='NUMTCLI_FILE_COMANDI' value='$DIR_DATI_IMP/outent/comandi.dat'/>
+        <killable name='gestInterfPP'/>
+      </processo>
+    </gruppo>
+    <gruppo id='INTERFBUSSWPP'>
+      <processo id='INTERFBUSSWPP' path='interfBusswPP'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+        <ambiente var='INTERF_PP_MSG_CONFIG' value='$TASK_CONF_DIR/interfBusswPP.conf'/>
+        <killable name='interfBusswPP'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GTI'>
+      <processo id='GTI' path='Gti'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+        <ambiente var='FILE_AUTORIZZAZIONI_GT' value='$DIR_DATI_IMP/outgen/autorizzazioni.dat'/>
+        <ambiente var='FILE_DOMINIPP_GT' value='$DIR_DATI_IMP/outgen/Periferia.dat'/>
+        <ambiente var='FILE_SUCCESSIONIPP_GT' value='$DIR_DATI_IMP/outgen/successioniGt.dat'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tini Tvita Texc'/>
+        <archivio filename='$LOG/Gti.out'/>
+        <killable name='Gti'/>
+        <vita name='Gti'/>
+      </processo>
+    </gruppo>
+    <gruppo id='MONDOALTOPF32'>
+      <processo id='MONDOALTOPF32' path='mondoAltoPF32'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Texc'/>
+        <archivio filename='$LOG/mondoAltoPF32.out'/>
+        <killable name='mondoAltoPF32'/>
+        <vita name='mondoAltoPF32'/>
+      </processo>
+    </gruppo>
+    <gruppo id='TDP' pre='killaProcesso eventserv -OAport 20000;checkSocketDrop "VQOL" WEB'>
+      <processo id='EVENTSERV20000' path='eventserv' postDelay='3'>
+        <parametro value='-OAport'/>
+        <parametro value='20000'/>
+        <killable name='eventserv -OAport 20000'/>
+      </processo>
+      <gruppo id='CLIVIS'>
+        <processo id='CLIVIS4' path='Clivis4' preDelay='2'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='VITA ECC MINIME'/>
+          <parametro value='1'/>
+          <archivio filename='$LOG/Clivis.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4'/>
+        </processo>
+        <processo id='CLIVISADA' path='ClivisAda' preDelay='2'>
+          <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+          <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='vita exc ini login'/>
+          <ambiente var='POSTI_TDP' value='$TASK_CONF_DIR/Clivis.conf'/>
+          <ambiente var='SLOT_VARIAZIONI' value='4000'/>
+          <archivio filename='$LOG/ClivisAda.out'/>
+          <killable name='ClivisAda'/>
+        </processo>
+        <gruppo id='VITAPC'>
+          <processo id='VITAPC' path='vitaPCK' preDelay='35'>
+            <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/ServerSccPP.ini'/>
+            <ambiente var='BUSSW_NODE_NAME' value='Server'/>
+            <ambiente var='VITAPC_CONFIG_FILE' value='$DIR_DATI_IMP/outgen/PostiPeriferici.dat'/>
+            <ambiente var='VITAPC_EXTFILE' value='log'/>
+            <ambiente var='VITAPC_NOMEFILE' value='vitaPCK'/>
+            <ambiente var='VITAPC_PATHFILE' value='$LOG/'/>
+            <parametro value='-PC10'/>
+            <parametro value='-PP50'/>
+            <parametro value='-KK50'/>
+            <parametro value='-TT4'/>
+            <killable name='vitaPCK'/>
+          </processo>
+        </gruppo>
+      </gruppo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='SERVIZI'>
+    <gruppo id='CNFALLARMI' pre='checkSocketDrop "cnfAllarmi" WEB'>
+      <processo id='CNFALLARMI' path='cnfAllarmi'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <archivio filename='$LOG/cnfAllarmi.out'/>
+        <killable name='cnfAllarmi'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SRVM53' pre='checkSocketDrop "srvM53Online" WEB '>
+      <processo id='SRVM53' path='srvM53Online'>
+        <ambiente var='SRVM53_ONLINE' value='$TASK_CONF_DIR/ConfiguraServerM53Online.dat' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc Tsoap'/>
+        <archivio filename='$LOG/srvM53Online.out'/>
+        <killable name='srvM53Online'/>
+        <vita name='srvM53Online'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro'>
+        <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProWEB.dat' />
+        <parametro value='-super'/>
+        <parametro value='$SUPERVISORE_WEB_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestProWeb.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>

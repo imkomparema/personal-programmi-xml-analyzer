@@ -1,0 +1,74 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MilanoREG'>
+  <gruppo id='TASK_ORARIO'>
+    <gruppo id='TTMAN' >
+      <processo id='TTMAN_ACTIVEMQ' path='activemqTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartActivemqTTMAN.out'/>
+        <killable name='ttman_bus'/>
+      </processo>
+      <processo id='TTMAN_TOMCAT' path='tomcatTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartTomcatTTMAN.out'/>
+        <killable name='ttman_as'/>
+      </processo>
+      <gruppo id='TTMAN_CHECKGROUP' >
+        <processo id='TTMAN_CHECK' path='ttman_check'>
+          <ambiente var='TTMAN_REG_FILE_CNF' value='$TASK_CONF_DIR/ttman-reg.dat'/>
+          <archivio filename='$LOG/ttman_check.out'/>
+          <killable name='ttman_check'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='IWEB_TTM'>
+      <processo id='IWEB_TTM' path='iWebTTM'>
+        <archivio filename='$LOG/iWebTTM.out'/>
+        <killable name='iWebTTM'/>
+        <vita name='iweb iWeb2'/>
+      </processo>
+    </gruppo>
+    <gruppo id='INFOTG' pre='checkSocket "infoTG" RDM'>
+      <processo id='INFOTG' path='infoTG_TTM'>
+        <archivio filename='$LOG/infoTG_TTM.out'/>
+        <killable name='infoTG_TTM'/>
+        <vita name='infoTG infoTG_TTM'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='UTILITY' pre='checkSocket "wsUtility" RDM '>
+    <processo id='UTILITY' path='wsUtility'>
+      <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+      <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+      <archivio filename='$LOG/wsUtility.out'/>
+      <vita name='wsUtility'/>
+      <killable name='wsUtility'/>
+    </processo>
+  </gruppo>
+  <gruppo id='SRV_MESSAGGISTICA' pre='checkSocket "srvMessaggistica" RDM '>
+    <processo id='SRV_MESSAGGISTICA' path='startSrvMessaggistica'>
+      <ambiente var='PATH_CONFIGURAZIONE' value='$TASK_CONF_DIR/nmgc'/>
+      <ambiente var='SERVERMSG_LOG_LEVEL' value='1'/>
+      <archivio filename='$LOG/srvMessaggistica.out'/>
+      <killable name='ServerMessaggistica'/>
+    </processo>
+  </gruppo>
+  <gruppo id='TOMCAT' pre='profilingOraWebTtman servOra' preDelay='3'>
+    <processo id='TOMCAT' path='runTomcat'>
+      <ambiente var='LANG' value='en_US.UTF-8'/>
+      <killable name='java'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro'>
+      <parametro value='-super'/>
+      <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProRDM.dat' />
+      <parametro value='$SUPERVISORE_RDM_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestProRDM.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

@@ -1,0 +1,50 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='INDIA'>
+  <gruppo id='TCP_MMI'>
+    <processo id='EVENTSERV24000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='24000'/>
+      <killable name='eventserv -OAport 24000'/>
+    </processo>
+    <processo id='LOGIN' path='fnzlogin'>
+      <ambiente var='EXITCOMMAND' value='STOPMMI'/>
+      <archivio filename='$LOG/fnzlogin.out'/>
+      <killable name='fnzlogin'/>
+      <vita name='fnzlogin'/>
+    </processo>
+    <gruppo id='TASK_MMI'>
+      <processo id='EVENTSERV20000' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20000'/>
+        <killable name='eventserv -OAport 20000'/>
+      </processo>
+      <processo id='CLIVIS' path='Clivis4' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+        <archivio filename='$LOG/Clivis.out'/>
+        <killable name='Clivis4'/>
+        <vita name='Clivis4'/>
+      </processo>
+      <processo id='TD' path='funzionetd' preDelay='3'>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='SI'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetd.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro' preDelay='5'>
+        <parametro value='-superClient'/>
+        <parametro value='$SUPERVISORE_QS_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestPro.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>

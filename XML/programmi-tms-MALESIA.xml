@@ -1,0 +1,349 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='KVDT'>
+  <gruppo id='CORBASERV' pre='checkSocketDrop "nameserv CanaleOrologio messaggioSSDC registraGT Approcci eventiSuonerie Dispatcher EventBlink" TMS' mid='startRegEvent'>
+    <processo id='EVENTSERV16000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='16000'/>
+      <killable name='eventserv -OAport 16000'/>
+    </processo>
+    <processo id='EVENTSERV17000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='17000'/>
+      <killable name='eventserv -OAport 17000'/>
+    </processo>
+    <processo id='EVENTSERV18000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='18000'/>
+      <killable name='eventserv -OAport 18000'/>
+    </processo>
+    <processo id='EVENTSERV19000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='19000'/>
+      <killable name='eventserv -OAport 19000'/>
+    </processo>
+    <processo id='EVENTSERV23000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='23000'/>
+      <killable name='eventserv -OAport 23000'/>
+    </processo>
+    <processo id='EVENTSERV25000' path='eventserv'>
+      <parametro value='-OAport'/>
+      <parametro value='25000'/>
+      <killable name='eventserv -OAport 25000'/>
+    </processo>
+    <processo id='NAMESERV' path='nameserv'>
+      <killable name='nameserv'/>
+    </processo>
+    <gruppo id='CLOCK'>
+      <processo id='OROLOGIO' path='Orologio'>
+        <killable name='Orologio'/>
+        <vita name='Orologio'/>
+      </processo>
+    </gruppo>
+    <gruppo id='BUSSW' pre='checkSocketDrop "busswCTCLocal busswCTCNetwork" TMS'>
+      <processo id='BUSSW_TMS' path='busswTMS'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+        <parametro value='-dr'/>
+        <archivio filename='$LOG/busswTMS.out'/>
+        <killable name='busswTMS'/>
+      </processo>
+      <processo id='TCPMAN_CTC' path='tcpmanTMS' preDelay='3'>
+        <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+        <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+        <parametro value='-drc'/>
+        <archivio filename='$LOG/tcpmanTMS.out'/>
+        <killable name='tcpmanTMS'/>
+      </processo>
+      <gruppo id='PERIF'>
+        <processo id='PERIF' path='Perif'>
+          <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+          <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='xxx'/>
+          <ambiente var='OTCLIB_TRACELEVEL' value='2'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='PERIF INSPOSTI VITA_PERIF RIC'/>
+          <archivio filename='$LOG/Perif.out'/>
+          <killable name='Perif'/>
+          <vita name='Perif'/>
+        </processo>
+        <gruppo id='CS_SWITCH'>
+          <processo id='CS_SWITCH' path='cs_switch'>
+            <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+            <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+            <ambiente var='SECONDI_CONTROLLO' value='4'/>
+            <parametro value='4'/>
+            <archivio filename='$LOG/cs_switch.out'/>
+            <killable name='cs_switch'/>
+          </processo>
+        </gruppo>
+      </gruppo>
+      <gruppo id='STAMPA_CTC'>
+        <processo id='STAMPA_CTC' path='stampaCTC'>
+          <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+          <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+          <killable name='stampaCTC'/>
+        </processo>
+      </gruppo>
+      <gruppo id='PER_PLAYBACK'>
+        <processo id='AGGMULSOCSER' path='aggMulSocSer'>
+          <ambiente var='BUSSW_CONFIG_FILE' value='$TASK_CONF_DIR/busswCTC.ini'/>
+          <ambiente var='BUSSW_NODE_NAME' value='TMS_KVDT'/>
+          <parametro value='-P'/>
+          <parametro value='7010'/>
+          <parametro value='-M'/>
+          <parametro value='AGGMULSER'/>
+          <killable name='aggMulSocSer'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='REGEVE'>
+      <processo id='REGEVE' path='regeve'>
+        <parametro value='-t'/>
+        <parametro value='ctc'/>
+        <archivio filename='exec:ServerConn'/>
+        <killable name='regeve'/>
+        <killable name='ServerConn'/>
+        <vita name='RegistratoreEventi regeve'/>
+      </processo>
+      <processo id='REGEVEREGOL' path='regeve'>
+        <ambiente var='CTC_FILE_CNF' value='$TASK_CONF_DIR/regeveRegol.dat'/>
+        <parametro value='-t'/>
+        <parametro value='regol'/>
+        <archivio filename='exec:ServerConn'/>
+        <killable name='regeve'/>
+        <killable name='ServerConn'/>
+        <vita name='RegistratoreEventiRegol regeve'/>
+      </processo>
+      <gruppo id='ANDAMENTO_TRENO'>
+        <processo id='ANDAMENTO_TRENO' path='andamentoTreno'>
+          <parametro value='-all'/>
+          <parametro value='8'/>
+          <killable name='andamentoTreno'/>
+          <vita name='andamentoTreno'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='LOGINMMI'>
+      <processo id='CNFPOS' path='TMS-cnfpos'>
+        <ambiente var='CNF_TMSCNFPOS' value='$TASK_CONF_DIR/ConfiguraTMSCnfPos.dat'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Texc Tini'/>
+        <archivio filename='$LOG/TMS-cnfpos.out'/>
+        <killable name='TMS-cnfpos'/>
+        <vita name='TMS-cnfpos'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CTC_IMT_GT'>
+      <processo id='CTC' path='ctc'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACELEVEL' value='7'/>
+        <archivio filename='$LOG/ctc.out'/>
+        <killable name='ctc'/>
+        <vita name='ctc'/>
+      </processo>
+      <processo id='IMT' path='imt'>
+        <ambiente var='OTCLIB_TRACELEVEL' value='100'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='IMT INIZIALIZZ'/>
+        <archivio filename='$LOG/imt.out'/>
+        <killable name='imt'/>
+        <vita name='imt'/>
+      </processo>
+      <processo id='GT' path='Gt'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tini Texc Tvita Tcanc'/>
+        <archivio filename='$LOG/Gt.out'/>
+        <killable name='Gt'/>
+        <vita name='Gt'/>
+      </processo>
+      <gruppo id='GEN_EVE'>
+        <processo id='GEN_EVE' path='genEve'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <archivio filename='$LOG/genEve.out'/>
+          <killable name='genEve'/>
+          <vita name='genEve'/>
+        </processo>
+      </gruppo>
+      <gruppo id='STARTIMT'>
+        <processo id='STARTIMT' path='startIMT'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tvita Texc'/>
+          <parametro value='10'/>
+          <parametro value='300'/>
+          <parametro value='0'/>
+          <parametro value='0'/>
+          <archivio filename='$LOG/startIMT.out'/>
+          <killable name='startIMT'/>
+          <vita name='startIMT'/>
+        </processo>
+      </gruppo>
+      <gruppo id='MULTIPLI'>
+        <processo id='MULTIPLI' path='multipli'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Texc Tini Tvita'/>
+          <archivio filename='$LOG/multipli.out'/>
+          <killable name='multipli'/>
+        </processo>
+      </gruppo>
+      <gruppo id='WINDOWCOMANDISERVER'>
+        <processo id='WINDOWCOMANDISERVER' path='WindowComandiServer'>
+          <ambiente var='OTCLIB_TRACETAGS' value='CORBA_WAIT'/>
+          <archivio filename='$LOG/WindowComandiServer.out'/>
+          <killable name='WindowComandiServer'/>
+          <vita name='WindowComandiServer'/>
+        </processo>
+      </gruppo>
+      <gruppo id='GTT'>
+        <processo id='GTT' path='Gtt' preDelay='5'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tini Texc Tvita'/>
+          <archivio filename='$LOG/Gtt.out'/>
+          <killable name='Gtt'/>
+          <vita name='Gtt'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SERVERCOMANDIREST'>
+       <processo id='SERVERCOMANDIREST' path='serverComandiREST'>
+         <archivio filename='$LOG/serverComandiREST.out'/>
+         <killable name='serverComandiREST'/>
+       </processo>
+      </gruppo>
+      <gruppo id='SERVERREGREST'>
+         <processo id='SERVERREGREST' path='serverRegREST'>
+  	   <archivio filename='$LOG/serverRegREST.out'/>
+  	   <killable name='serverRegREST'/>
+         </processo>
+      </gruppo>
+      <gruppo id='CTCREDISWRAPPER'>
+        <processo id='CTCREDISWRAPPER' path='ctcRedisWrapper'>
+	  <archivio filename='$LOG/ctcRedisWrapper.out'/>
+	  <killable name='ctcRedisWrapper'/>
+       </processo>
+      </gruppo>
+      <gruppo id='GTREDISWRAPPER'>
+        <processo id='GTREDISWRAPPER' path='gtRedisWrapper'>
+	  <archivio filename='$LOG/gtRedisWrapper.out'/>
+	  <killable name='gtRedisWrapper'/>
+        </processo>
+      </gruppo>
+      <gruppo id='REGREDISWRAPPER'>
+        <processo id='REGREDISWRAPPER' path='regRedisWrapper'>
+ 	  <archivio filename='$LOG/regRedisWrapper.out'/>
+	  <killable name='regRedisWrapper'/>
+        </processo>
+      </gruppo>
+      <gruppo id='ILTIS'>
+        <processo id='ILTISXCHANGE' path='iltisXchange'>
+        <archivio filename='$LOG/iltisXchange.out'/>
+        <killable name='iltisXchange'/>
+        <vita name='iltisXchange'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TMS-treniTeorici' pre='checkSocketDrop "TMS-treniTeorici" TMS'>
+        <processo id='TMS-treniTeorici' path='TMS-treniTeorici'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA EXC'/>
+          <archivio filename='$LOG/TMS-treniTeorici.out'/>
+          <killable name='TMS-treniTeorici'/>
+          <vita name='TMS-treniTeorici'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TMS-eventiTreno' pre='checkSocketDrop "TMS-eventiTreno" TMS'>
+        <processo id='TMS-eventiTreno' path='TMS-eventiTreno'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA EXC'/>
+          <archivio filename='$LOG/TMS-eventiTreno.out'/>
+          <killable name='TMS-eventiTreno'/>
+          <vita name='TMS-eventiTreno'/>
+        </processo>
+      </gruppo>
+      <gruppo id='REGOL_DUMMY' pre='checkSocketDrop "varPrev Indisponibilita" TMS' mid='startRegEvent'>
+        <processo id='EVENTSERV21000' path='eventserv'>
+          <parametro value='-OAport'/>
+          <parametro value='21000'/>
+          <killable name='eventserv -OAport 21000'/>
+        </processo>
+        <processo id='EVENTSERV22000' path='eventserv'>
+          <parametro value='-OAport'/>
+          <parametro value='22000'/>
+          <killable name='eventserv -OAport 22000'/>
+        </processo>
+        <gruppo id='TMS-ars' pre='checkSocketDrop "TMS-ars" TMS'>
+          <processo id='TMS-ars' path='TMS-ars'>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='INI VITA EXC'/>
+            <archivio filename='$LOG/TMS-ars.out'/>
+            <killable name='TMS-ars'/>
+            <vita name='TMS-ars'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REGOLAZIONE2'>
+          <processo id='REGOLAZIONE2' path='Regolazione2'>
+            <ambiente var='OTCLIB_TRACETAGS' value='CORBA_WAIT'/>
+            <archivio filename='$LOG/Regolazione2.out'/>
+            <killable name='Regolazione2'/>
+            <vita name='Regolazione2'/>
+          </processo>
+        </gruppo>
+        <gruppo id='TMS-indisponibilita' pre='checkSocketDrop "TMS-indisponibilita" TMS'>
+          <processo id='TMS-indisponibilita' path='TMS-indisponibilita'>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA ECC'/>
+            <archivio filename='$LOG/TMS-indisponibilita.out'/>
+            <killable name='TMS-indisponibilita'/>
+            <vita name='TMS-indisponibilita'/>
+          </processo>
+        </gruppo>
+        <gruppo id='INVIOCOMANDI'>
+          <processo id='TRACKBLOCSMNGR' path='TrackBlocsMngr'>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='CORBA_WAIT OTCLIB_LOG_INFO EXC ERR'/>
+            <ambiente var='SLEEPY' value='0'/>
+            <archivio filename='$LOG/TrackBlocsMngr.out'/>
+            <killable name='TrackBlocsMngr'/>
+            <vita name='TrackBlocsMngr'/>
+          </processo>
+          <processo id='INVIOCOMANDI' path='InvCom'>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='CORBA_WAIT MINIME EXC PREN'/>
+            <archivio filename='$LOG/InvCom.out'/>
+            <killable name='InvCom'/>
+            <vita name='InvCom'/>
+          </processo>
+        </gruppo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='ALLARMI' pre='checkSocketDrop "srvAllarmiWeb" TMS'>
+      <processo id='ALLARMI' path='srvAlarmBigData'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tmet Tall Tvita Tini Texc Tmultimedia'/>
+		<ambiente var='REDISAPI_CONFIG' value='$TASK_CONF_DIR/ConfiguraRedisAllarmi.dat'/>
+        <ambiente var='TMS_NAME' value='TMS_KVDT'/>
+        <archivio filename='$LOG/srvAlarmBigData.out'/>
+        <killable name='srvAlarmBigData'/>
+        <vita name='srvAllarmi srvAlarmBigData'/>
+      </processo>
+      <gruppo id='ACKALARM' pre='checkSocketDrop "ackAlarmRest" TMS'>
+        <processo id='ACKALARM' path='ackAlarmRest'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tmet Tall Tvita Tini Texc'/>
+          <parametro value='ackAlarmRest'/>
+          <archivio filename='$LOG/ackAlarmRest.out'/>
+          <killable name='ackAlarmRest'/>
+        </processo>
+      </gruppo>
+    </gruppo>    
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro'>
+        <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProTMS.dat' />
+        <parametro value='-super'/>
+        <parametro value='$SUPERVISORE_TMS_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestPro.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>

@@ -1,0 +1,72 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='KFW'>
+  <gruppo id='BUSSW_CENTRO' pre='checkSocket "busswRDMLocal busswRDMNetwork" RDM'>
+    <processo id='BUSSW_RDM' path='busswRDM'>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/busswRDM.out'/>
+      <killable name='busswRDM'/>
+    </processo>
+    <processo id='TCPMAN_RDM' path='tcpmanRDM' preDelay='3' postDelay='5'>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/tcpmanRDM.out'/>
+      <killable name='tcpmanRDM'/>
+    </processo>
+    <gruppo id='SUPER_GESORA' mid='startgesora'>
+      <processo id='SUPER' path='startSuperGesora'>
+        <killable name='super'/>
+      </processo>
+    </gruppo>
+    <gruppo id='TMS2TG'>
+      <processo id='TMS2TG' path='TMS2TG'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='VITA INI EXC MSG'/>
+        <parametro value='10'/>
+        <archivio filename='$LOG/TMS2TG.out'/>
+        <killable name='TMS2TG'/>
+        <vita name='CTC2TG TMS2TG'/>
+      </processo>
+    </gruppo>
+    <gruppo id='TMS2GESORA'>
+      <processo id='TMS2GESORA' path='TMS2Gesora'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='VITA EXC INI'/>
+        <archivio filename='$LOG/TMS2Gesora.out'/>
+        <killable name='TMS2Gesora'/>
+        <vita name='CTC2Gesora TMS2Gesora'/>
+      </processo>
+    </gruppo>
+    <gruppo id='IWEB' pre='checkSocket "iweb" RDM'>
+      <processo id='IWEB' path='iWeb2'>
+        <archivio filename='$LOG/iWeb2.out'/>
+        <killable name='iWeb2'/>
+        <vita name='iweb iWeb2'/>
+      </processo>
+    </gruppo>
+    <gruppo id='INFOTG' pre='checkSocket "infoTG" RDM'>
+      <processo id='INFOTG' path='infoTG2'>
+        <archivio filename='$LOG/infoTG2.out'/>
+        <killable name='infoTG2'/>
+        <vita name='infoTG infoTG2'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='TOMCAT' pre='profilingOraWeb'>
+    <processo id='TOMCAT' path='runTomcat'>
+      <ambiente var='LANG' value='en_US.UTF-8'/>
+      <parametro value='TMS'/>
+      <killable name='java'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro'>
+      <parametro value='-super'/>
+      <parametro value='$SUPERVISORE_RDM_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestProRDM.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

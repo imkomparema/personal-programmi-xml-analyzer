@@ -1,0 +1,668 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='GenovaCentro'>
+  <gruppo id='MMI' pre='killall firefox-bin java'>
+    <processo id='LOGIN' path='fnzlogin' preDelay='3'>
+      <ambiente var='EXITCOMMAND' value='STOPMMI'/>
+      <ambiente var='POSTAZIONE_DCO' value='1'/>
+      <parametro value=':0.0'/>
+      <archivio filename='$LOG/fnzlogin.out'/>
+      <killable name='fnzlogin'/>
+      <vita name='fnzlogin'/>
+    </processo>
+    <gruppo id='COMANDI_CENTRO'>
+      <processo id='COMANDI_CENTRO' path='window_comandi'>
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <parametro value='centro'/>
+        <archivio filename='$LOG/window_comandi_centro.out'/>
+        <killable name='window_comandi'/>
+        <vita name='window_comandi window_comandi centro'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANEL' preDelay='3'>
+      <processo id='PANEL' path='panel.pl'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <parametro value='-n'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <parametro value='-l'/>
+        <parametro value='2'/>
+        <parametro value='-i'/>
+        <parametro value='$TASK_CONF_DIR/translations/confMsgPanel.dat'/>
+        <parametro value='-c'/>
+        <parametro value='$LANG'/>
+        <parametro value='-f'/>
+        <parametro value='$PANEL_CONFIG_FILE'/>
+        <archivio filename='$LOG/panelpl.out'/>
+        <killable name='panel.pl'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANNELLO' preDelay='3'>
+      <processo id='PANNELLO' path='Pannello'>
+        <ambiente var='PANNELLO_IMAGE_BASEDIR' value='$HOME/.fvwm/images/'/>
+        <ambiente var='PANNELLO_CONFIG_FILE' value='$TASK_CONF_DIR/Pannello.dat'/>
+        <ambiente var='PANNELLO_SHOW_DATA' value='YES'/>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <archivio filename='$LOG/Pannello.out'/>
+        <killable name='Pannello'/>
+        <vita name='Pannello'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GRAPHCNFPOS'>
+      <processo id='GRAPHCNFPOS' path='graphcnfpos'>
+        <archivio filename='$LOG/graphcnfpos.out'/>
+        <killable name='graphcnfpos'/>
+        <vita name='graphcnfpos'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CONSEGNE'>
+      <processo id='CONSEGNE' path='consegne'>
+        <archivio filename='$LOG/consegne.out'/>
+        <killable name='consegne'/>
+        <vita name='consegne'/>
+      </processo>
+    </gruppo>
+    <gruppo id='QUADRI_LEVANTE' pre='checkSocket "VQOL_1" MMI'>
+      <processo id='EVENTSERV20001' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20001'/>
+        <killable name='eventserv -OAport 20001'/>
+      </processo>
+      <gruppo id='CLIVIS_LEVANTE'>
+        <processo id='CLIVIS_LEVANTE' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_LEVANTE/project/etc/impianti/SCC_Genova_Levante/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_LEVANTE/project/etc/impianti/SCC_Genova_Levante' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_levante.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_LEVANTE/project/etc/impianti/SCC_Genova_Levante/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_LEVANTE/project/etc/impianti/SCC_Genova_Levante/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_1'/>
+          <parametro value='0'/>
+          <parametro value='levante'/>
+          <archivio filename='$LOG/Clivis_levante.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_levante Clivis4 0 levante'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_NORD' pre='checkSocket "VQOL_2" MMI'>
+      <processo id='EVENTSERV20002' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20002'/>
+        <killable name='eventserv -OAport 20002'/>
+      </processo>
+      <gruppo id='CLIVIS_NORD'>
+        <processo id='CLIVIS_NORD' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_NORD/project/etc/impianti/SCC_Genova_Nord/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_NORD/project/etc/impianti/SCC_Genova_Nord' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_nord.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_NORD/project/etc/impianti/SCC_Genova_Nord/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_NORD/project/etc/impianti/SCC_Genova_Nord/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_2'/>
+          <parametro value='0'/>
+          <parametro value='nord'/>
+          <archivio filename='$LOG/Clivis_nord.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_nord Clivis4 0 nord'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_CENTRO' pre='checkSocket "VQOL_6" MMI'>
+      <processo id='EVENTSERV20006' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20006'/>
+        <killable name='eventserv -OAport 20006'/>
+      </processo>
+      <gruppo id='CLIVIS_CENTRO'>
+        <processo id='CLIVIS_CENTRO' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_6'/>
+          <parametro value='0'/>
+          <parametro value='centro'/>
+          <archivio filename='$LOG/Clivis_centro.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_centro Clivis4 0 centro'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_PONENTE' pre='checkSocket "VQOL_4" MMI'>
+      <processo id='EVENTSERV20004' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20004'/>
+        <killable name='eventserv -OAport 20004'/>
+      </processo>
+      <gruppo id='CLIVIS_PONENTE'>
+        <processo id='CLIVIS_PONENTE' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_PONENTE/project/etc/impianti/SCC_Genova_Ponente/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_PONENTE/project/etc/impianti/SCC_Genova_Ponente' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_ponente.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_PONENTE/project/etc/impianti/SCC_Genova_Ponente/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_PONENTE/project/etc/impianti/SCC_Genova_Ponente/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_4'/>
+          <parametro value='0'/>
+          <parametro value='ponente'/>
+          <archivio filename='$LOG/Clivis_ponente.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_ponente Clivis4 0 ponente'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_SUD' pre='checkSocket "VQOL_3" MMI'>
+      <processo id='EVENTSERV20003' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20003'/>
+        <killable name='eventserv -OAport 20003'/>
+      </processo>
+      <gruppo id='CLIVIS_SUD'>
+        <processo id='CLIVIS_SUD' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_SUD/project/etc/impianti/SCC_Genova_Sud/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_SUD/project/etc/impianti/SCC_Genova_Sud' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_sud.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_SUD/project/etc/impianti/SCC_Genova_Sud/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_SUD/project/etc/impianti/SCC_Genova_Sud/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_3'/>
+          <parametro value='0'/>
+          <parametro value='sud'/>
+          <archivio filename='$LOG/Clivis_sud.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_sud Clivis4 0 sud'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_OVADA' pre='checkSocket "VQOL_5" MMI'>
+      <processo id='EVENTSERV20005' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20005'/>
+        <killable name='eventserv -OAport 20005'/>
+      </processo>
+      <gruppo id='CLIVIS_OVADA'>
+        <processo id='CLIVIS_OVADA' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_OVADA/project/etc/impianti/SCC_Genova_Ovada/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_OVADA/project/etc/impianti/SCC_Genova_Ovada' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_ovada.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_OVADA/project/etc/impianti/SCC_Genova_Ovada/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_OVADA/project/etc/impianti/SCC_Genova_Ovada/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_5'/>
+          <parametro value='0'/>
+          <parametro value='ovada'/>
+          <archivio filename='$LOG/Clivis_ovada.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_ovada Clivis4 0 ovada'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QL'>
+      <processo id='QL' path='funzioneql' preDelay='5'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <archivio filename='$LOG/funzioneql.out'/>
+        <killable name='funzioneql'/>
+        <vita name='funzioneql'/>
+      </processo>
+    </gruppo>
+    <gruppo id='TD'>
+      <processo id='TD' path='funzionetd' preDelay='5'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetd.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GTRAIN_CENTRO'>
+      <processo id='GTRAIN_CENTRO' path='wingtrain'>
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/WQL' />
+        <parametro value='centro'/>
+        <archivio filename='$LOG/wingtrain_centro.out'/>
+        <killable name='wingtrain'/>
+        <vita name='wingtrain wingtrain centro'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_LEVANTE_1'>
+      <processo id='SINOTTICO_LEVANTE_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO11:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO11'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_LEVANTE_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO11 funzionetd SINOTTICO11'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_NORD_1'>
+      <processo id='SINOTTICO_NORD_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO21:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO21'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_NORD_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO21 funzionetd SINOTTICO21'/>
+      </processo>
+    </gruppo>
+   <gruppo id='SINOTTICO_NORD_2'>
+      <processo id='SINOTTICO_NORD_2' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO22:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO22'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_NORD_2.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO22 funzionetd SINOTTICO22'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_CENTRO_1'>
+      <processo id='SINOTTICO_CENTRO_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO61:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO61'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_CENTRO_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO61 funzionetd SINOTTICO61'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_CENTRO_2'>
+      <processo id='SINOTTICO_CENTRO_2' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO62:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO62'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_CENTRO_2.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO62 funzionetd SINOTTICO62'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_CENTRO_3'>
+      <processo id='SINOTTICO_CENTRO_3' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO63:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO63'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_CENTRO_3.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO63 funzionetd SINOTTICO63'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_PONENTE_1'>
+      <processo id='SINOTTICO_PONENTE_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO41:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO41'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_PONENTE_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO41 funzionetd SINOTTICO41'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_PONENTE_2'>
+      <processo id='SINOTTICO_PONENTE_2' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO42:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO42'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_PONENTE_2.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO42 funzionetd SINOTTICO42'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_PONENTE_3'>
+      <processo id='SINOTTICO_PONENTE_3' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO43:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO43'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_PONENTE_3.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO43 funzionetd SINOTTICO43'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_PONENTE_4'>
+      <processo id='SINOTTICO_PONENTE_4' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO44:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO44'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_PONENTE_4.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO44 funzionetd SINOTTICO44'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_SUD_1'>
+      <processo id='SINOTTICO_SUD_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO31:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO31'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_SUD_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO31 funzionetd SINOTTICO31'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_SUD_2'>
+      <processo id='SINOTTICO_SUD_2' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO32:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO32'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_SUD_2.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO32 funzionetd SINOTTICO32'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_SUD_3'>
+      <processo id='SINOTTICO_SUD_3' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO33:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO33'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_SUD_3.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO33 funzionetd SINOTTICO33'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_SUD_4'>
+      <processo id='SINOTTICO_SUD_4' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO34:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO34'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_SUD_4.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO34 funzionetd SINOTTICO34'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_SUD_5'>
+      <processo id='SINOTTICO_SUD_5' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO35:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO35'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_SUD_5.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO35 funzionetd SINOTTICO35'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_OVADA_1'>
+      <processo id='SINOTTICO_OVADA_1' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO51:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO51'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_OVADA_1.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO51 funzionetd SINOTTICO51'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_OVADA_2'>
+      <processo id='SINOTTICO_OVADA_2' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO52:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO52'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_OVADA_2.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO52 funzionetd SINOTTICO52'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_OVADA_3'>
+      <processo id='SINOTTICO_OVADA_3' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO53:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO53'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_OVADA_3.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO53 funzionetd SINOTTICO53'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SINOTTICO_OVADA_4'>
+      <processo id='SINOTTICO_OVADA_4' path='funzionetd' preDelay='2'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='SINOTTICO' value='SINOTTICO54:'/>
+        <ambiente var='POSTAZIONE_SINOTTICO' value='1'/>
+        <parametro value='SINOTTICO54'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetdSINOTTICO_OVADA_4.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd:SINOTTICO54 funzionetd SINOTTICO54'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='TELEFONI_CENTRO'>
+    <processo id='TELEFONO_CENTRO' path='phonesclient'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+      <parametro value='centro'/>
+      <archivio filename='$LOG/phonesclient_centro.out'/>
+      <killable name='phonesclient'/>
+      <vita name='phonesclient phonesclient centro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLT_MESSAGGISTICA'>
+    <processo id='CLT_MESSAGGISTICA' path='startCltMessaggistica'>
+      <archivio filename='$LOG/cltMessaggistica.out'/>
+      <killable name='ClientMessaggistica'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLIENT_SOUNDS_CENTRO'>
+    <processo id='CLIENT_SOUNDS_CENTRO' path='ClientSounds'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+      <parametro value='centro'/>
+      <archivio filename='$LOG/ClientSounds_centro.out'/>
+      <killable name='ClientSounds'/>
+      <vita name='ClientSounds ClientSounds centro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLIENT_SOUNDS_REG'>
+    <processo id='CLIENT_SOUNDS_REG' path='ClientSounds'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf' />
+      <parametro value='reg'/>
+      <archivio filename='$LOG/ClientSounds_reg.out'/>
+      <killable name='ClientSounds'/>
+      <vita name='ClientSounds ClientSounds reg'/>
+    </processo>
+  </gruppo>
+  <gruppo id='RTB_CENTRO'>
+    <processo id='RTB_CENTRO' path='clientRtb'>
+      <ambiente var='DBBPATH' value='$HOME/DATI_IMP_CENTRO/project/etc/impianti/SCC_Genova_Centro/dbb' />
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+      <ambiente var='SERALLPATH' value='$TASK_CONF_DIR' />
+      <parametro value='200'/>
+      <parametro value='centro'/>
+      <archivio filename='$LOG/clientRtb_centro.out'/>
+      <killable name='clientRtb'/>
+      <vita name='clientRtb clientRtb centro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='PROTETTI_E_SICURI'>
+    <processo id='BUSSW' path='busswMMI'>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/busswMMI.out'/>
+      <killable name='busswMMI'/>
+    </processo>
+    <processo id='TCPMAN' path='tcpmanMMI' preDelay='3'>
+      <parametro value='-drc'/>
+      <archivio filename='$LOG/tcpmanMMI.out'/>
+      <killable name='tcpmanMMI'/>
+    </processo>
+    <gruppo id='PROTETTI'>
+      <processo id='PROTETTI' path='ComandiProtetti'>
+        <ambiente var='COMPROT_CHIAVI' value='$DBBPATH/Chiave.dbb'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Texc'/>
+        <ambiente var='PROTECTED_FILE' value='$TASK_CONF_DIR/ConfiguraComandiProtetti.dat'/>
+        <archivio filename='$LOG/ComandiProtetti.out'/>
+        <killable name='ComandiProtetti'/>
+        <vita name='ComandiProtetti'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SICURI'>
+      <processo id='SICURI' path='sicuri'>
+        <ambiente var='BANCHI_SICURI' value='$TASK_CONF_DIR/BanchiSicuri.dat'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='TLibSicuriAll TLibSicuriVita TlibSicuriExc TLibSicuriMet TLibSicuriIni'/>
+        <ambiente var='SECURE_FILE' value='$TASK_CONF_DIR/ConfiguraComandiSicuri.dat'/>
+        <archivio filename='$LOG/sicuri.out'/>
+        <killable name='sicuri'/>
+        <vita name='sicuri'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='GESTPRO_LEVANTE'>
+    <processo id='GESTPRO_LEVANTE' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_levante.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-levante.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_levante.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_NORD'>
+    <processo id='GESTPRO_NORD' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_nord.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-nord.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_nord.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_CENTRO'>
+    <processo id='GESTPRO_CENTRO' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_centro.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-centro.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_centro.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_PONENTE'>
+    <processo id='GESTPRO_PONENTE' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_ponente.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-ponente.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_ponente.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_SUD'>
+    <processo id='GESTPRO_SUD' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_sud.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-sud.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_sud.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_OVADA'>
+    <processo id='GESTPRO_OVADA' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_ovada.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-ovada.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_ovada.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_REG'>
+    <processo id='GESTPRO_REG' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-base-reg.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_reg.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

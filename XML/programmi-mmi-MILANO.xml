@@ -1,0 +1,291 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MilanoREG'>
+  <gruppo id='MMI' pre='killall firefox-bin java'>
+    <processo id='LOGIN' path='fnzlogin' preDelay='3'>
+      <ambiente var='EXITCOMMAND' value='STOPMMI'/>
+      <ambiente var='POSTAZIONE_DCO' value='1'/>
+      <parametro value=':0.0'/>
+      <archivio filename='$LOG/fnzlogin.out'/>
+      <killable name='fnzlogin'/>
+      <vita name='fnzlogin'/>
+    </processo>
+    <gruppo id='CLIENT_RBC'>
+      <processo id='CLIENT_RBC' path='ClientRBC'>
+        <archivio filename='$LOG/ClientRBC.out'/>
+        <killable name='ClientRBC'/>
+        <vita name='ClientRBC'/>
+      </processo>
+    </gruppo>
+    <gruppo id='COMANDI_TMS1'>
+      <processo id='COMANDI_TMS1' path='window_comandi'>
+	<ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+	<ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+	<ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <parametro value='TMS1'/>
+        <archivio filename='$LOG/window_comandi_TMS1.out'/>
+        <killable name='window_comandi'/>
+        <vita name='window_comandi window_comandi TMS1'/>
+      </processo>
+    </gruppo>
+    <gruppo id='COMANDI_TMS2'>
+      <processo id='COMANDI_TMS2' path='window_comandi'>
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <parametro value='TMS2'/>
+        <archivio filename='$LOG/window_comandi_TMS2.out'/>
+        <killable name='window_comandi'/>
+        <vita name='window_comandi window_comandi TMS2'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANEL' preDelay='3'>
+      <processo id='PANEL' path='panel.pl'>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <ambiente var='PANEL_VARWIDTH' value='870'/>
+        <parametro value='-n'/>
+        <parametro value='$BANCO_MONITOR_NUM'/>
+        <parametro value='-l'/>
+        <parametro value='2'/>
+        <parametro value='-i'/>
+        <parametro value='$TASK_CONF_DIR/translations/confMsgPanel.dat'/>
+        <parametro value='-c'/>
+        <parametro value='$LANG'/>
+        <parametro value='-f'/>
+        <parametro value='$PANEL_CONFIG_FILE'/>
+        <archivio filename='$LOG/panelpl.out'/>
+        <killable name='panel.pl'/>
+      </processo>
+    </gruppo>
+    <gruppo id='PANNELLO' preDelay='3'>
+      <processo id='PANNELLO' path='Pannello'>
+        <ambiente var='PANNELLO_IMAGE_BASEDIR' value='$HOME/.fvwm/images/'/>
+        <ambiente var='PANNELLO_CONFIG_FILE' value='$TASK_CONF_DIR/Pannello.dat'/>
+        <ambiente var='PANNELLO_SHOW_DATA' value='YES'/>
+        <ambiente var='DISPLAY' value=':0.0'/>
+        <archivio filename='$LOG/Pannello.out'/>
+        <killable name='Pannello'/>
+        <vita name='Pannello'/>
+      </processo>
+    </gruppo>
+    <gruppo id='QUADRI_1' pre='checkSocket "VQOL_1" MMI'>
+      <processo id='EVENTSERV20001' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20001'/>
+        <killable name='eventserv -OAport 20001'/>
+      </processo>
+      <gruppo id='CLIVIS_TMS1'>
+        <processo id='CLIVIS_TMS1' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_1'/>
+          <parametro value='0'/>
+          <parametro value='TMS1'/>
+          <archivio filename='$LOG/Clivis_TMS1.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_TMS1 Clivis4 0 TMS1'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='QUADRI_2' pre='checkSocket "VQOL_2" MMI'>
+      <processo id='EVENTSERV20002' path='eventserv'>
+        <parametro value='-OAport'/>
+        <parametro value='20002'/>
+        <killable name='eventserv -OAport 20002'/>
+      </processo>
+      <gruppo id='CLIVIS_TMS2'>
+        <processo id='CLIVIS_TMS2' path='Clivis4' preDelay='2'>
+          <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/dbb' />
+          <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2' />
+          <ambiente var='GEST_INV_MULTIPLI' value='no'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='ECC VITA LVC'/>
+          <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+          <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+          <ambiente var='VITA_CANALE' value='no'/>
+          <ambiente var='VQOL_CHANNEL_NAME' value='VQOL_2'/>
+          <parametro value='0'/>
+          <parametro value='TMS2'/>
+          <archivio filename='$LOG/Clivis_TMS2.out'/>
+          <killable name='Clivis4'/>
+          <vita name='Clivis4_TMS2 Clivis4 0 TMS2'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='TD'>
+      <processo id='TD' path='funzionetd' preDelay='5'>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='TDQL_MOUSE_MOTION' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <archivio filename='$LOG/funzionetd.out'/>
+        <killable name='funzionetd'/>
+        <vita name='funzionetd'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GTRAIN_TMS1'>
+      <processo id='GTRAIN_TMS1' path='wingtrain'>
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/WQL' />
+        <parametro value='TMS1'/>
+        <archivio filename='$LOG/wingtrain_TMS1.out'/>
+        <killable name='wingtrain'/>
+        <vita name='wingtrain wingtrain TMS1'/>
+      </processo>
+    </gruppo>
+    <gruppo id='GTRAIN_TMS2'>
+      <processo id='GTRAIN_TMS2' path='wingtrain'>
+        <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/dbb' />
+        <ambiente var='DIR_COMMON_DATI_IMPIANTO' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2' />
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='EXC VITA MET ALL'/>
+        <ambiente var='QLMAINPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <ambiente var='QLPATHQUADRI' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/WQL' />
+        <parametro value='TMS2'/>
+        <archivio filename='$LOG/wingtrain_TMS2.out'/>
+        <killable name='wingtrain'/>
+        <vita name='wingtrain wingtrain TMS2'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='TELEFONI_TMS1'>
+    <processo id='TELEFONO_TMS1' path='phonesclient'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+      <parametro value='TMS1'/>
+      <archivio filename='$LOG/phonesclient_TMS1.out'/>
+      <killable name='phonesclient'/>
+      <vita name='phonesclient phonesclient TMS1'/>
+    </processo>
+  </gruppo>
+  <gruppo id='TELEFONI_TMS2'>
+    <processo id='TELEFONO_TMS2' path='phonesclient'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+      <parametro value='TMS2'/>
+      <archivio filename='$LOG/phonesclient_TMS2.out'/>
+      <killable name='phonesclient'/>
+      <vita name='phonesclient phonesclient TMS2'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLT_MESSAGGISTICA'>
+    <processo id='CLT_MESSAGGISTICA' path='startCltMessaggistica'>
+      <archivio filename='$LOG/cltMessaggistica.out'/>
+      <killable name='ClientMessaggistica'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLIENT_SOUNDS_REG'>
+    <processo id='CLIENT_SOUNDS_REG' path='ClientSounds'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_REG.conf' />
+      <parametro value='REG'/>
+      <archivio filename='$LOG/ClientSounds_REG.out'/>
+      <killable name='ClientSounds'/>
+      <vita name='ClientSounds ClientSounds REG'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLIENT_SOUNDS_TMS1'>
+    <processo id='CLIENT_SOUNDS_TMS1' path='ClientSounds'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+      <parametro value='TMS1'/>
+      <archivio filename='$LOG/ClientSounds_TMS1.out'/>
+      <killable name='ClientSounds'/>
+      <vita name='ClientSounds ClientSounds TMS1'/>
+    </processo>
+  </gruppo>
+  <gruppo id='CLIENT_SOUNDS_TMS2'>
+    <processo id='CLIENT_SOUNDS_TMS2' path='ClientSounds'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+      <parametro value='TMS2'/>
+      <archivio filename='$LOG/ClientSounds_TMS2.out'/>
+      <killable name='ClientSounds'/>
+      <vita name='ClientSounds ClientSounds TMS2'/>
+    </processo>
+  </gruppo>
+  <gruppo id='RTB_TMS1'>
+    <processo id='RTB_TMS1' path='clientRtb'>
+      <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS1/project/etc/impianti/SCCM_Milano_TMS1/dbb' />
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+      <ambiente var='SERALLPATH' value='$TASK_CONF_DIR' />
+      <parametro value='200'/>
+      <parametro value='TMS1'/>
+      <archivio filename='$LOG/clientRtb_TMS1.out'/>
+      <killable name='clientRtb'/>
+      <vita name='clientRtb clientRtb TMS1'/>
+    </processo>
+  </gruppo>
+  <gruppo id='RTB_TMS2'>
+    <processo id='RTB_TMS2' path='clientRtb'>
+      <ambiente var='DBBPATH' value='$HOME/DATI_IMP_TMS2/project/etc/impianti/SCCM_Milano_TMS2/dbb' />
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+      <ambiente var='SERALLPATH' value='$TASK_CONF_DIR' />
+      <parametro value='200'/>
+      <parametro value='TMS2'/>
+      <archivio filename='$LOG/clientRtb_TMS2.out'/>
+      <killable name='clientRtb'/>
+      <vita name='clientRtb clientRtb TMS2'/>
+    </processo>
+  </gruppo>
+  <gruppo id='INFOTG' pre='checkSocket "infoTG" MMI'>
+    <processo id='INFOTG' path='infoTG_TTM'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_REG.conf' />
+      <parametro value='CLIENT'/>
+      <archivio filename='$LOG/infoTG_TTM.out'/>
+      <killable name='infoTG_TTM'/>
+      <vita name='infoTG infoTG_TTM'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_REG'>
+    <processo id='GESTPRO_REG' path='GestPro' preDelay='5'>
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-REG.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_REG.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_TMS1'>
+    <processo id='GESTPRO_TMS1' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS1.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-TMS1.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_TMS1.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO_TMS2'>
+    <processo id='GESTPRO_TMS2' path='GestPro' preDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_TMS2.conf' />
+      <parametro value='-superClient'/>
+      <parametro value='$TASK_CONF_DIR/GestPro-mmi-TMS2.xml'/>
+      <parametro value='90'/>
+      <parametro value='120'/>
+      <archivio filename='$LOG/GestPro_TMS2.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

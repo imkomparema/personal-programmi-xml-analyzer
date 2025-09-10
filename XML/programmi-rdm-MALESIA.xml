@@ -1,0 +1,350 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='REG'>
+  <gruppo id='TASK_ORARIO'>
+    <gruppo id='TTMAN' >
+      <processo id='TTMAN_ACTIVEMQ' path='activemqTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartActivemqTTMAN.out'/>
+        <killable name='ttman_bus'/>
+      </processo>
+      <processo id='TTMAN_TOMCAT' path='tomcatTTMAN'>
+        <parametro value='reexec'/>
+        <archivio filename='$LOG/StartTomcatTTMAN.out'/>
+        <killable name='ttman_as'/>
+      </processo>
+      <gruppo id='TTMAN_CHECKGROUP' >
+        <processo id='TTMAN_CHECK' path='ttman_check'>
+          <ambiente var='TTMAN_REG_FILE_CNF' value='$TASK_CONF_DIR/ttman-reg.dat'/>
+          <archivio filename='$LOG/ttman_check.out'/>
+          <killable name='ttman_check'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='IWEB_TTM'>
+      <processo id='IWEB_TTM' path='iWebTTM'>
+        <archivio filename='$LOG/iWebTTM.out'/>
+        <killable name='iWebTTM'/>
+        <vita name='iweb iWeb2'/>
+      </processo>
+    </gruppo>
+    <gruppo id='INFOTG' pre='checkSocketDrop "infoTG" RDM'>
+      <processo id='INFOTG' path='infoTG_TTM'>
+        <archivio filename='$LOG/infoTG_TTM.out'/>
+        <killable name='infoTG_TTM'/>
+        <vita name='infoTG infoTG_TTM'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='BUSSW_CENTRO' pre='checkSocketDrop "busswRDMLocal" RDM'>
+    <processo id='BUSSW_RDM' path='busswRDM'>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/busswRDM.out'/>
+      <killable name='busswRDM'/>
+    </processo>
+    <processo id='TCPMAN_RDM' path='tcpmanRDM' preDelay='3' postDelay='5'>
+      <parametro value='-dr'/>
+      <archivio filename='$LOG/tcpmanRDM.out'/>
+      <killable name='tcpmanRDM'/>
+     </processo>
+    <gruppo id='IAP'>
+      <processo id='IAP' path='Iap'>
+        <ambiente var='FILE_CONF_IAP' value='$DIR_DATI_IMP/outgen/confIap.dat'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='vita'/>
+        <ambiente var='IAP_MALESIA' value='YES'/>
+        <parametro value='60'/>
+        <parametro value='6'/>
+        <archivio filename='$LOG/iap.out'/>
+        <killable name='Iap'/>
+        <vita name='Iap'/>
+      </processo>
+      <gruppo id='SCCINFOPISA_BM' pre='checkSocketDrop "iap" RDM'>
+        <processo id='SCCINFOPISA_BM' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISA_BM'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29998'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISA_BM.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPISB_BM' pre='checkSocketDrop "iap_3" RDM'>
+        <processo id='SCCINFOPISB_BM' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISB_BM'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29997'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISB_BM.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPISA_GE' pre='checkSocketDrop "iap_2" RDM'>
+        <processo id='SCCINFOPISA_GE' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISA_GE'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29996'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISA_GE.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPISB_GE' pre='checkSocketDrop "iap_1" RDM'>
+        <processo id='SCCINFOPISB_GE' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISB_GE'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29995'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISB_GE.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPISA_KL' pre='checkSocketDrop "iap_4" RDM'>
+        <processo id='SCCINFOPISA_KL' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISA_KL'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29994'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISA_KL.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPISB_KL' pre='checkSocketDrop "iap_5" RDM'>
+        <processo id='SCCINFOPISB_KL' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPISB_KL'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29993'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <ambiente var='IGNORA_FINESTRA_IAP' value='1'/>
+          <ambiente var='USE_NEW_MESSAGE_FOR_PIS' value='1'/>
+          <archivio filename='$LOG/sccinfoPISB_KL.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPICA' pre='checkSocketDrop "iap_6" RDM'>
+        <processo id='SCCINFOPICA' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPICA'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29992'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <archivio filename='$LOG/sccinfoPICA.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOPICB' pre='checkSocketDrop "iap_7" RDM'>
+        <processo id='SCCINFOPICB' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoPICB'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29991'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <archivio filename='$LOG/sccinfoPICB.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOSPOT' pre='checkSocketDrop "iap_8" RDM'>
+        <processo id='SCCINFOSPOT' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoSPOT'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29990'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <archivio filename='$LOG/sccinfoSPOT.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='SCCINFOMON' pre='checkSocketDrop "iap_9" RDM'>
+        <processo id='SCCINFOMON' path='sccinfo'>
+          <ambiente var='LOG_PATHNAME' value='$LOG/sccinfoMON'/>
+          <ambiente var='SIMULAZIONE_ACQUISIZIONE_DATI_CIRCOLAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_ANDAMENTO' value='0'/>
+          <ambiente var='SIMULAZIONE_EFFETTUAZIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_INTERRUZIONE_ANORMALITA' value='0'/>
+          <ambiente var='SIMULAZIONE_MOTIVI_RITARDO' value='0'/>
+          <ambiente var='SIMULAZIONE_SOPPRESSIONE' value='0'/>
+          <ambiente var='SIMULAZIONE_TABELLA_PREV' value='0'/>
+          <ambiente var='SIMULAZIONE_VARIAZIONE_ORARIO' value='0'/>
+          <ambiente var='SOCKET_KEEPCNT' value='7'/>
+          <ambiente var='SOCKET_KEEPIDLE' value='3'/>
+          <ambiente var='SOCKET_KEEPINTVL' value='5'/>
+          <ambiente var='SOCKET_SERVER_PORT' value='29989'/>
+          <ambiente var='TERMINATORE_CAMPO' value='44'/>
+          <ambiente var='TIMEOUT_BUSSW' value='30'/>
+          <ambiente var='TIMEOUT_STATISTICHE' value='30'/>
+          <ambiente var='FINESTRA_IAP' value='21600'/>
+          <archivio filename='$LOG/sccinfoMON.out'/>
+          <killable name='sccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TTMAN_TO_SCCINFO'>
+        <processo id='TTMAN_TO_SCCINFO' path='TtmanToSccinfo'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tmet Tall Texc Tvita Tini Txsd Tbussw'/>
+          <ambiente var='TTMAN2SCCINFO_CNF' value='$TASK_CONF_DIR/ConfiguraTtman2Sccinfo.dat'/>
+          <archivio filename='$LOG/TtmanToSccinfo.out'/>
+          <killable name='TtmanToSccinfo'/>
+        </processo>
+      </gruppo>
+      <gruppo id='TMS2IAP'>
+        <processo id='TMS2IAP' path='tms2Iap'>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tall Tbussw Tini Tmet Texc'/>
+          <ambiente var='TMS2IAP_CONFIG' value='$TASK_CONF_DIR/ConfiguraTMS2IAP.dat'/>
+          <archivio filename='$LOG/tms2Iap.out'/>
+          <killable name='tms2Iap'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+  </gruppo>
+  <gruppo id='UTILITY' pre='checkSocketDrop "wsUtility" RDM '>
+    <processo id='UTILITY' path='wsUtility'>
+      <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+      <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+      <archivio filename='$LOG/wsUtility.out'/>
+      <vita name='wsUtility'/>
+      <killable name='wsUtility'/>
+    </processo>
+  </gruppo>
+  <gruppo id='TOMCAT' pre='profilingOraWebTtman servOra' preDelay='3'>
+    <processo id='TOMCAT' path='runTomcat'>
+      <ambiente var='LANG' value='en_US.UTF-8'/>
+      <killable name='java'/>
+    </processo>
+  </gruppo>
+  <gruppo id='GESTPRO'>
+    <processo id='GESTPRO' path='GestPro'>
+      <parametro value='-super'/>
+      <parametro value='$SUPERVISORE_RDM_XMLFILE'/>
+      <parametro value='180'/>
+      <parametro value='240'/>
+      <archivio filename='$LOG/GestProRDM.out'/>
+      <killable name='GestPro'/>
+    </processo>
+  </gruppo>
+</supervisore>

@@ -1,0 +1,342 @@
+<?xml version='1.0'?>
+<!DOCTYPE supervisore SYSTEM 'supervisore.dtd'>
+
+<supervisore id='MAROCCO-LGV'>
+  <gruppo id='CORBASERV' pre='checkSocket "nameserv_reg CanaleOrologio_reg messaggioSSDC_reg registraGT_reg Approcci_reg eventiSuonerie_reg Dispatcher_reg EventBlink_reg" REG' mid='FILE_CONF_EVENT=$TASK_CONF_DIR/event_reg ORBACUS_CONFIG=$TASK_CONF_DIR/ORB_reg.conf regEvent'>
+    <processo id='EVENTSERV16001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='16001'/>
+      <killable name='eventserv -OAport 16001'/>
+    </processo>
+    <processo id='EVENTSERV17001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='17001'/>
+      <killable name='eventserv -OAport 17001'/>
+    </processo>
+    <processo id='EVENTSERV18001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='18001'/>
+      <killable name='eventserv -OAport 18001'/>
+    </processo>
+    <processo id='EVENTSERV19001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='19001'/>
+      <killable name='eventserv -OAport 19001'/>
+    </processo>
+    <processo id='EVENTSERV23001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='23001'/>
+      <killable name='eventserv -OAport 23001'/>
+    </processo>
+    <processo id='EVENTSERV24001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='24001'/>
+      <killable name='eventserv -OAport 24001'/>
+    </processo>
+    <processo id='EVENTSERV25001' path='eventserv'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <parametro value='-OAport'/>
+      <parametro value='25001'/>
+      <killable name='eventserv -OAport 25001'/>
+    </processo>
+    <processo id='NAMESERV' path='nameserv' postDelay='5'>
+      <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+      <killable name='nameserv'/>
+    </processo>
+    <gruppo id='CLOCK'>
+      <processo id='OROLOGIO' path='Orologio'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <killable name='Orologio'/>
+        <vita name='Orologio'/>
+      </processo>
+    </gruppo>
+    <gruppo id='REGEVE'>
+        <processo id='REGEVE' path='regeve'>
+         <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <parametro value='-t'/>
+        <parametro value='ctc'/>
+        <killable name='regeve'/>
+        <vita name='RegistratoreEventi regeve'/>
+      </processo>
+      <processo id='REGEVEREGOL' path='regeve'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <parametro value='-t'/>
+        <parametro value='regol'/>
+        <killable name='regeve'/>
+        <vita name='RegistratoreEventiRegol regeve'/>
+      </processo>
+      <gruppo id='ANDAMENTO_TRENO'>
+        <processo id='ANDAMENTO_TRENO' path='andamentoTreno'>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+          <parametro value='-all'/>
+          <killable name='andamentoTreno'/>
+          <vita name='andamentoTreno'/>
+        </processo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='CNFPOS' pre='checkSocket "REG-cnfpos" REG'>
+      <processo id='CNFPOS' path='REG-cnfpos'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <archivio filename='$LOG/REG-cnfpos.out'/>
+        <killable name='REG-cnfpos'/>
+        <vita name='REG-cnfpos'/>
+      </processo>
+    </gruppo>
+    <gruppo id='ALLARMI' pre='checkSocket "srvAllarmiReg" REG'>
+      <processo id='ALLARMI' path='srvAllarmiDouble'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc Tmultimedia'/>
+        <parametro value='srvAllarmiReg'/>
+        <archivio filename='$LOG/srvAllarmiDouble.out'/>
+        <killable name='srvAllarmiDouble srvAllarmiReg'/>
+        <vita name='srvAllarmi srvAllarmiDouble'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SERVERPANNELLO'>
+      <processo id='SERVERPANNELLO' path='ServerPannello'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='PANNELLO_CONFIG_FILE' value='$TASK_CONF_DIR/PannelloREG.dat'/>
+        <archivio filename='$LOG/ServerPannello.out'/>
+        <killable name='ServerPannello'/>
+        <vita name='ServerPannello'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CTC_IMT_GT'>
+      <processo id='GT' path='Gt'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tini Texc Tvita Tcanc'/>
+        <parametro value='-prev'/>
+        <archivio filename='$LOG/Gt.out'/>
+        <killable name='Gt'/>
+        <vita name='Gt'/>
+      </processo>
+      <gruppo id='GTT'>
+        <processo id='GTT' path='Gtt' preDelay='5'>
+          <ambiente var='COMPOSIZIONE_GT' value='1'/>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+          <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+          <ambiente var='OTCLIB_TRACETAGS' value='Tini Texc Tvita'/>
+          <parametro value='-prev'/>
+          <archivio filename='$LOG/Gtt.out'/>
+          <killable name='Gtt'/>
+          <vita name='Gtt'/>
+        </processo>
+      </gruppo>
+      <gruppo id='REGOL' pre='checkSocket "varPrev_reg Indisponibilita_reg" REG' mid='sleep 5;FILE_CONF_EVENT=$TASK_CONF_DIR/event_reg ORBACUS_CONFIG=$TASK_CONF_DIR/ORB_reg.conf regEvent'>
+        <processo id='EVENTSERV21001' path='eventserv'>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+          <parametro value='-OAport'/>
+          <parametro value='21001'/>
+          <killable name='eventserv -OAport 21001'/>
+        </processo>
+        <processo id='EVENTSERV22001' path='eventserv'>
+          <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+          <parametro value='-OAport'/>
+          <parametro value='22001'/>
+          <killable name='eventserv -OAport 22001'/>
+        </processo>
+        <gruppo id='GINDI2'>
+          <processo id='GINDI' path='Gindi2'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='vita ecc'/>
+            <archivio filename='$LOG/Gindi2.out'/>
+            <killable name='Gindi2'/>
+            <vita name='Gindi2'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REGOLAZIONE2'>
+          <processo id='REGOLAZIONE2' path='Regolazione2'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='CORBA_WAIT'/>
+            <archivio filename='$LOG/Regolazione2.out'/>
+            <killable name='Regolazione2'/>
+            <vita name='Regolazione2'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REGDATASERVER'>
+          <processo id='REGDATASERVER' path='RegDataServer'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <archivio filename='$LOG/RegDataServer.out'/>
+            <killable name='RegDataServer'/>
+            <vita name='RegDataServer'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REGPLANNER'>
+          <processo id='REGPLANNER' path='RegPlanner'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <archivio filename='$LOG/RegPlanner.out'/>
+            <killable name='RegPlanner'/>
+          </processo>
+        </gruppo>
+        <gruppo id='PARSCELTEAUT'>
+          <processo id='PARSCELTEAUT' path='ParScelteAut'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='P_VITA'/>
+            <ambiente var='PARAME_SCELTE_AUT' value='$TMS_PACKAGE_OUT_DIR/db/CoeffStaz.dat'/>
+            <archivio filename='$LOG/ParScelteAut.out'/>
+            <killable name='ParScelteAut'/>
+            <vita name='ParScelteAut'/>
+          </processo>
+        </gruppo>
+        <gruppo id='PLANNER'>
+          <processo id='PLANNER' path='planner' preDelay='5'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='TEMPI'/>
+            <archivio filename='$LOG/planner.out'/>
+            <killable name='planner'/>
+            <vita name='planner'/>
+          </processo>
+        </gruppo>
+        <gruppo id='INTERFPREV'>
+          <processo id='INTERFPREV' path='InterfPrev'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <archivio filename='$LOG/InterfPrev.out'/>
+            <killable name='InterfPrev'/>
+            <vita name='InterfPrev'/>
+          </processo>
+        </gruppo>
+        <gruppo id='INDICATORI'>
+          <processo id='INDICATORI' path='indicatori'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='VITA'/>
+            <archivio filename='$LOG/indicatori.out'/>
+            <killable name='indicatori'/>
+            <vita name='indicatori'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REG-treniTeorici' pre='checkSocket "REG-treniTeorici" REG'>
+          <processo id='REG-treniTeorici' path='REG-treniTeorici'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA EXC'/>
+            <archivio filename='$LOG/REG-treniTeorici.out'/>
+            <killable name='REG-treniTeorici'/>
+            <vita name='REG-treniTeorici'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REG-TimeSlot' pre='checkSocket "REG-TimeSlot" REG'>
+          <processo id='REG-TimeSlot' path='REG-TimeSlot'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA EXC'/>
+            <ambiente var='TTMAN_REG_FILE_CNF' value='$HOME/PACKAGE/project/etc/ttman-reg.dat'/>
+            <archivio filename='$LOG/REG-TimeSlot.out'/>
+            <killable name='REG-TimeSlot'/>
+            <vita name='REG-TimeSlot'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REG-eventiTreno' pre='checkSocket "REG-eventiTreno" REG'>
+          <processo id='REG-eventiTreno' path='REG-eventiTreno'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='MET ALL INI VITA EXC'/>
+            <archivio filename='$LOG/REG-eventiTreno.out'/>
+            <killable name='REG-eventiTreno'/>
+            <vita name='REG-eventiTreno'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REG-ars' pre='checkSocket "REG-ars" REG'>
+          <processo id='REG-ars' path='REG-ars'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='INI VITA EXC'/>
+            <archivio filename='$LOG/REG-ars.out'/>
+            <killable name='REG-ars'/>
+            <vita name='REG-ars'/>
+          </processo>
+        </gruppo>
+        <gruppo id='REG-indisponibilita' pre='checkSocket "REG-indisponibilita" REG'>
+          <processo id='REG-indisponibilita' path='REG-indisponibilita'>
+            <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+            <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+            <ambiente var='OTCLIB_TRACETAGS' value='MET ECC'/>
+            <archivio filename='$LOG/REG-indisponibilita.out'/>
+            <killable name='REG-indisponibilita'/>
+            <vita name='REG-indisponibilita'/>
+          </processo>
+        </gruppo>
+        <gruppo id='POSSMAN'>
+          <processo id='POSSMAN' path='PossMan'>
+            <archivio filename='$LOG/PossMan.out'/>
+            <killable name='PossMan'/>
+          </processo>
+        </gruppo>
+        <gruppo id='POSSMAN2TTMAN'>
+          <processo id='POSSMAN2TTMAN' path='PossMan2TTMan'>
+            <parametro value='-i'/>
+            <parametro value='http://serv_web/iWeb/'/>
+            <parametro value='--redisip'/>
+            <parametro value='serv_tms'/>
+            <parametro value='--redisport'/>
+            <parametro value='6379'/>
+            <archivio filename='$LOG/PossMan2TTMan.out'/>
+            <killable name='PossMan2TTMan'/>
+          </processo>
+        </gruppo>
+      </gruppo>
+    </gruppo>
+    <gruppo id='CONFLITTI' pre='checkSocket "srvDatiRegolazione" REG '>
+      <processo id='CONFLITTI' path='srvDatiRegolazione'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='Tvita Tini Texc'/>
+        <ambiente var='SRVCONFLITTI_CNF' value='$TASK_CONF_DIR/ConfiguraServerConflitti.dat'/>
+        <archivio filename='$LOG/srvDatiRegolazione.out'/>
+        <killable name='srvDatiRegolazione'/>
+        <vita name='srvConflitti'/>
+      </processo>
+    </gruppo>
+    <gruppo id='CNF_WEB'>
+      <processo id='CNF_WEB' path='CnfWEB'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+        <ambiente var='OTCLIB_TRACETAGS' value='INI VITA EXC'/>
+        <archivio filename='$LOG/CnfWEB.out'/>
+        <killable name='CnfWEB'/>
+      </processo>
+    </gruppo>
+    <gruppo id='SIMULA_ORE'>
+      <processo id='SIMULA_ORE' path='simulaOreReali'>
+         <ambiente var='OTCLIB_LOGLONGFORMAT' value='1'/>
+         <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+         <archivio filename='$LOG/simulaOreReali.out'/>
+         <killable name='simulaOreReali'/>
+         <vita name='simulaOreReali'/>
+       </processo>
+    </gruppo>
+    <gruppo id='SERVER_SOUNDS'>
+      <processo id='SERVER_SOUNDS' path='ServerSounds'>
+         <archivio filename='$LOG/ServerSounds.out'/>
+         <killable name='ServerSounds'/>
+         <vita name='ServerSounds'/>
+       </processo>
+    </gruppo>
+    <gruppo id='GESTPRO'>
+      <processo id='GESTPRO' path='GestPro'>
+        <ambiente var='ORBACUS_CONFIG' value='$TASK_CONF_DIR/ORB_reg.conf'/>
+        <ambiente var='GESTPRO_CONFIG' value='$TASK_CONF_DIR/GestProREG.dat' />
+        <parametro value='-super'/>
+        <parametro value='$SUPERVISORE_REG_XMLFILE'/>
+        <parametro value='90'/>
+        <parametro value='120'/>
+        <archivio filename='$LOG/GestProREG.out'/>
+        <killable name='GestPro'/>
+      </processo>
+    </gruppo>
+  </gruppo>
+</supervisore>
